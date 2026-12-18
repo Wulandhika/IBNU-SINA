@@ -1,0 +1,2338 @@
+{
+  "info": {
+    "name": "SIMUTU UIS | Local",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "health",
+      "item": [
+        {
+          "name": "GET /",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/",
+            "description": "Publik. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "GET /health",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/health",
+            "description": "Publik. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "POST /auth/login",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/auth/login",
+            "description": "Publik. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.unset('token');",
+                  "if (pm.response.code === 200) pm.environment.set('token',pm.response.json().data.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /auth/me",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/auth/me",
+            "description": "Internal. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "roles",
+      "item": [
+        {
+          "name": "GET /roles",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/roles",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "item": [
+        {
+          "name": "GET /users",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/users?page=1&limit=20&search=",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "GET /users/:id",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/users/{{user_id}}",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "POST /users",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/users",
+            "description": "Super Admin. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Simulasi full_name\",\n  \"email\": \"{{new_email}}\",\n  \"password\": \"{{new_password}}\",\n  \"role\": \"kepala_unit\",\n  \"unit_id\": \"{{unit_id}}\",\n  \"program_id\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PUT /users/:id",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/users/{{user_id}}",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Simulasi full_name\",\n  \"email\": \"{{email}}\",\n  \"role\": \"kepala_unit\",\n  \"unit_id\": \"{{unit_id}}\",\n  \"program_id\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /users/:id/status",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/users/{{user_id}}/status",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_active\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /users/:id/reset-password",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/users/{{user_id}}/reset-password",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{new_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "faculties",
+      "item": [
+        {
+          "name": "GET /faculties",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/faculties?page=1&limit=20&search=",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "GET /faculties/:id",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/faculties/{{faculty_id}}",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "POST /faculties",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/faculties",
+            "description": "Super Admin. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"faculty_code\": \"SIM-F\",\n  \"faculty_name\": \"Simulasi faculty_name\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PUT /faculties/:id",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/faculties/{{faculty_id}}",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"faculty_code\": \"SIM-F\",\n  \"faculty_name\": \"Simulasi faculty_name\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "study-programs",
+      "item": [
+        {
+          "name": "GET /study-programs",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/study-programs?page=1&limit=20&search=",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "GET /study-programs/:id",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/study-programs/{{program_id}}",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "POST /study-programs",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/study-programs",
+            "description": "Super Admin. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"program_code\": \"SIM-P\",\n  \"program_name\": \"Simulasi program_name\",\n  \"degree_level\": \"S1\",\n  \"faculty_id\": \"{{faculty_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PUT /study-programs/:id",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/study-programs/{{program_id}}",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"program_code\": \"SIM-P\",\n  \"program_name\": \"Simulasi program_name\",\n  \"degree_level\": \"S1\",\n  \"faculty_id\": \"{{faculty_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /study-programs/:id/unit",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/study-programs/{{program_id}}/unit",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "PUT /study-programs/:id/unit",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/study-programs/{{program_id}}/unit",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unit_id\": \"{{unit_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "units",
+      "item": [
+        {
+          "name": "GET /units",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/units?page=1&limit=20&search=",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "GET /units/:id",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/units/{{unit_id}}",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "POST /units",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/units",
+            "description": "Super Admin. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unit_code\": \"SIM-U\",\n  \"unit_name\": \"Simulasi unit_name\",\n  \"unit_type\": \"simulasi\",\n  \"parent_id\": null,\n  \"faculty_id\": \"{{faculty_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PUT /units/:id",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/units/{{unit_id}}",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unit_code\": \"SIM-U\",\n  \"unit_name\": \"Simulasi unit_name\",\n  \"unit_type\": \"simulasi\",\n  \"parent_id\": null,\n  \"faculty_id\": \"{{faculty_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "positions",
+      "item": [
+        {
+          "name": "GET /positions",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/positions",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "POST /positions",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/positions",
+            "description": "Super Admin. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Simulasi title\",\n  \"role\": \"kepala_unit\",\n  \"unit_id\": \"{{unit_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /positions/:id/terms",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/positions/{{position_id}}/terms",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "POST /positions/:id/terms",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/positions/{{position_id}}/terms",
+            "description": "Super Admin. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"{{user_id}}\",\n  \"ends_on\": null,\n  \"previous_term_id\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /positions/:id/revoke",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/positions/{{position_id}}/revoke",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"term_id\": \"{{term_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "my-terms",
+      "item": [
+        {
+          "name": "GET /my-terms",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/my-terms",
+            "description": "Internal. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "periods",
+      "item": [
+        {
+          "name": "GET /periods",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/periods",
+            "description": "Internal. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "GET /periods/active",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/periods/active",
+            "description": "Internal. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "GET /periods/:id",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/periods/{{period_id}}",
+            "description": "Internal. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "POST /periods",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/periods",
+            "description": "Super Admin. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"annual_start\": 2027\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /periods/:id/activate",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/periods/{{period_id}}/activate",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "standards",
+      "item": [
+        {
+          "name": "POST /standards",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/standards",
+            "description": "Super Admin. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"standard_code\": \"SIM-S\",\n  \"standard_name\": \"Simulasi standard_name\",\n  \"standard_category\": \"Simulasi standard_category\",\n  \"standard_statement\": \"Simulasi standard_statement\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST /standards/:id/versions",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/standards/{{standard_id}}/versions",
+            "description": "Super Admin. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"standard_statement\": \"Simulasi standard_statement\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /standards",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/standards",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "indicators",
+      "item": [
+        {
+          "name": "POST /indicators",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/indicators",
+            "description": "Super Admin. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version_id\": \"{{version_id}}\",\n  \"indicator_code\": \"SIM-I\",\n  \"indicator_name\": \"Simulasi indicator_name\",\n  \"measurement_unit\": \"hari\",\n  \"measurement_method\": \"Durasi dari pengajuan sampai selesai\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /indicators",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/indicators?version_id={{version_id}}",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "standard-assignments",
+      "item": [
+        {
+          "name": "POST /standard-assignments",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/standard-assignments",
+            "description": "Super Admin. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"period_id\": \"{{period_id}}\",\n  \"assignments\": [\n    {\n      \"unit_id\": \"{{unit_id}}\",\n      \"version_id\": \"{{version_id}}\",\n      \"targets\": [\n        {\n          \"indicator_id\": \"{{indicator_id}}\",\n          \"target_value\": 3\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /standard-assignments",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/standard-assignments",
+            "description": "Pejabat unit atau Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "GET /standard-assignments/:id",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/standard-assignments/{{assignment_id}}",
+            "description": "Pejabat unit atau Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "targets",
+      "item": [
+        {
+          "name": "GET /targets",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/targets",
+            "description": "Pejabat unit atau Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "documents",
+      "item": [
+        {
+          "name": "POST /documents",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/documents",
+            "description": "Super Admin. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"period_id\": \"{{period_id}}\",\n  \"version_id\": \"{{version_id}}\",\n  \"document_title\": \"Simulasi document_title\",\n  \"document_category\": \"Simulasi document_category\",\n  \"url\": \"https://drive.google.com/file/d/simulasi/view\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /documents",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/documents",
+            "description": "Pejabat unit atau Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "implementations",
+      "item": [
+        {
+          "name": "GET /implementations",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/implementations",
+            "description": "Pejabat unit atau Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "GET /implementations/:id",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/implementations/{{implementation_id}}",
+            "description": "Pejabat unit atau Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "POST /implementations",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/implementations",
+            "description": "Pejabat unit. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assignment_id\": \"{{assignment_id}}\",\n  \"description\": \"Simulasi description\",\n  \"realizations\": [\n    {\n      \"indicator_id\": \"{{indicator_id}}\",\n      \"realization_value\": 2,\n      \"notes\": \"Simulasi\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /implementations/:id/submit",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/implementations/{{implementation_id}}/submit",
+            "description": "Pejabat unit. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "realizations",
+      "item": [
+        {
+          "name": "PUT /realizations/:id",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/api/realizations/{{realization_id}}",
+            "description": "Pejabat unit. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"realization_value\": 2,\n  \"notes\": \"Simulasi notes\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "evidence",
+      "item": [
+        {
+          "name": "POST /evidence",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/evidence",
+            "description": "Pejabat unit. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"realization_id\": \"{{realization_id}}\",\n  \"document_title\": \"Simulasi document_title\",\n  \"url\": \"https://drive.google.com/file/d/simulasi/view\",\n  \"description\": \"Simulasi description\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "evaluations",
+      "item": [
+        {
+          "name": "POST /evaluations",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/evaluations",
+            "description": "Super Admin. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"implementation_id\": \"{{implementation_id}}\",\n  \"evaluator_term_id\": \"{{evaluator_term_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /evaluations",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/evaluations",
+            "description": "Evaluator ditugaskan atau Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "GET /evaluations/:id",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/evaluations/{{evaluation_id}}",
+            "description": "Evaluator ditugaskan atau Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "PATCH /evaluations/:id",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/evaluations/{{evaluation_id}}",
+            "description": "Evaluator ditugaskan. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"evaluation_result\": \"Simulasi evaluation_result\",\n  \"recommendation\": \"Simulasi recommendation\",\n  \"details\": [\n    {\n      \"realization_id\": \"{{realization_id}}\",\n      \"notes\": \"Simulasi\",\n      \"findings\": \"Catatan simulasi\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /evaluations/:id/ai-suggestions",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/evaluations/{{evaluation_id}}/ai-suggestions",
+            "description": "Evaluator ditugaskan atau Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "POST /evaluations/:id/ai-suggestions",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/evaluations/{{evaluation_id}}/ai-suggestions",
+            "description": "Evaluator ditugaskan. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"request_id\": \"{{request_id}}\",\n  \"confirm_regeneration\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ami",
+      "item": [
+        {
+          "name": "POST /ami",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/ami",
+            "description": "Super Admin. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"period_id\": \"{{period_id}}\",\n  \"unit_id\": \"{{unit_id}}\",\n  \"schedule_name\": \"Simulasi schedule_name\",\n  \"audit_date\": \"2026-12-18\",\n  \"auditor_term_id\": \"{{auditor_term_id}}\",\n  \"questions\": [\n    \"Apakah laporan memiliki bukti?\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /ami",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/ami",
+            "description": "Auditor ditugaskan atau Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "GET /ami/:id",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/ami/{{schedule_id}}",
+            "description": "Auditor ditugaskan atau Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "GET /ami/:id/reports/:report",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/ami/{{schedule_id}}/reports/{{implementation_id}}",
+            "description": "Auditor ditugaskan atau Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "POST /ami/:id/findings",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/ami/{{schedule_id}}/findings",
+            "description": "Auditor ditugaskan. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instrument_id\": \"{{instrument_id}}\",\n  \"finding_description\": \"Simulasi finding_description\",\n  \"recommendation\": \"Simulasi recommendation\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "corrective-actions",
+      "item": [
+        {
+          "name": "POST /corrective-actions",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/corrective-actions",
+            "description": "Super Admin. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"evaluation_detail_id\": \"{{evaluation_detail_id}}\",\n  \"responsible_user_id\": \"{{responsible_user_id}}\",\n  \"due_date\": \"2027-02-28\",\n  \"root_cause\": \"Simulasi root_cause\",\n  \"corrective_action\": \"Simulasi corrective_action\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /corrective-actions",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/corrective-actions",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "POST /corrective-actions/:id/evidence",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/corrective-actions/{{action_id}}/evidence",
+            "description": "Super Admin. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Simulasi description\",\n  \"url\": \"https://drive.google.com/file/d/simulasi/view\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST /corrective-actions/:id/verification-drafts",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/corrective-actions/{{action_id}}/verification-drafts",
+            "description": "Super Admin. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"Simulasi notes\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "improvements",
+      "item": [
+        {
+          "name": "POST /improvements",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/improvements",
+            "description": "Super Admin. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"evaluation_id\": \"{{evaluation_id}}\",\n  \"action_id\": \"{{action_id}}\",\n  \"proposal_title\": \"Simulasi proposal_title\",\n  \"improvement_reason\": \"Simulasi improvement_reason\",\n  \"proposed_improvement\": \"Simulasi proposed_improvement\",\n  \"proposed_indicator\": \"Simulasi proposed_indicator\",\n  \"proposed_target\": 2,\n  \"next_version_id\": \"{{next_version_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /improvements",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/improvements",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "dashboard",
+      "item": [
+        {
+          "name": "GET /dashboard",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/dashboard",
+            "description": "Jabatan atau penugasan atau Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "reports",
+      "item": [
+        {
+          "name": "GET /reports",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/reports",
+            "description": "Jabatan atau penugasan atau Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "publications",
+      "item": [
+        {
+          "name": "POST /publications",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/publications",
+            "description": "Super Admin. Target sukses 201. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"news\",\n  \"title\": \"Simulasi title\",\n  \"content\": \"Simulasi content\",\n  \"approval_reference\": \"Simulasi approval_reference\",\n  \"confirmed\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /publications/:id/withdraw",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/publications/{{publication_id}}/withdraw",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "document-imports",
+      "item": [
+        {
+          "name": "POST /document-imports",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/document-imports",
+            "description": "Pilih file .docx, .pdf, atau .xlsx; jangan menambahkan header Content-Type secara manual. Lihat docs/DOCUMENT-PROCESSING.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "period_id",
+                  "value": "{{period_id}}",
+                  "type": "text"
+                },
+                {
+                  "key": "document_title",
+                  "value": "Simulasi Penetapan",
+                  "type": "text"
+                },
+                {
+                  "key": "document_category",
+                  "value": "standar mutu",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /document-imports",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/document-imports?period_id={{period_id}}",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "GET /document-imports/:id",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/document-imports/{{document_import_id}}",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "PATCH /document-imports/:id/rows",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/api/document-imports/{{document_import_id}}/rows",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rows\": [\n    {\n      \"id\": \"{{import_row_id}}\",\n      \"standard_code\": \"SIM-STD-01\",\n      \"standard_name\": \"Standar Simulasi\",\n      \"standard_statement\": \"Pernyataan simulasi\",\n      \"indicator_name\": \"Indikator simulasi\",\n      \"target_value_text\": \"100\",\n      \"unit_ids\": [\n        \"{{unit_id}}\"\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /document-imports/:id/rows/:rowId",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/document-imports/{{document_import_id}}/rows/{{import_row_id}}",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST /document-imports/:id/confirm",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/document-imports/{{document_import_id}}/confirm",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST /document-imports/:id/cancel",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/document-imports/{{document_import_id}}/cancel",
+            "description": "Super Admin. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "public",
+      "item": [
+        {
+          "name": "GET /public/profile",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/public/profile?page=1&limit=20",
+            "description": "Publik. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "GET /public/news",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/public/news?page=1&limit=20",
+            "description": "Publik. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "GET /public/accreditations",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/public/accreditations?page=1&limit=20",
+            "description": "Publik. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "GET /public/standards",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/public/standards?page=1&limit=20",
+            "description": "Publik. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          }
+        },
+        {
+          "name": "GET /public/documents",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/public/documents?page=1&limit=20",
+            "description": "Publik. Target sukses 200. Lihat docs/API.md.",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          }
+        }
+      ]
+    }
+  ]
+}
